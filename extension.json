@@ -1,0 +1,184 @@
+{
+  "$schema": "./node_modules/office-ext/schema/extension.json",
+  "id": "com.ctoup.requests",
+  "prefix": "ctoup_requests",
+  "version": "1.0.0",
+  "name": {
+    "en": "Requests",
+    "fr": "Demandes"
+  },
+  "description": {
+    "en": "Ask for a yes, and see who gave it.",
+    "fr": "Demandez un accord, et voyez qui l'a donné."
+  },
+  "icon": "shield-check",
+  "gets": [
+    {
+      "en": "A purchase, a leave or an access is asked on one page, and one person decides",
+      "fr": "Un achat, un congé ou un accès se demande sur une page, et une personne décide"
+    },
+    {
+      "en": "Only the approver decides: never the person who asks, nor an AI agent",
+      "fr": "Seul l'approbateur décide : ni la personne qui demande, ni un agent IA"
+    },
+    {
+      "en": "The requests stay on the board, with who decided, once Requests is removed",
+      "fr": "Les demandes restent sur le tableau, avec qui a décidé, une fois Demandes retiré"
+    }
+  ],
+  "apps": [
+    {
+      "key": "ctoup_requests_page",
+      "surfaces": ["full_page"],
+      "elements": {
+        "none": {
+          "type": "object"
+        }
+      },
+      "permissions": ["cards:read", "cards:change", "cards:create"]
+    }
+  ],
+  "pages": [
+    {
+      "key": "requests",
+      "app": "ctoup_requests_page",
+      "icon": "scale",
+      "label": {
+        "en": "Requests",
+        "fr": "Demandes"
+      }
+    }
+  ],
+  "provides": {
+    "fields": [
+      {
+        "key": "ctoup_requests_kind",
+        "on": "card",
+        "kind": "choice",
+        "choices": ["leave", "purchase", "access", "other"],
+        "label": {
+          "en": "Kind",
+          "fr": "Nature"
+        }
+      },
+      {
+        "key": "ctoup_requests_amount",
+        "on": "card",
+        "kind": "number",
+        "label": {
+          "en": "Amount",
+          "fr": "Montant"
+        }
+      },
+      {
+        "key": "ctoup_requests_from",
+        "on": "card",
+        "kind": "date",
+        "label": {
+          "en": "From",
+          "fr": "Du"
+        }
+      },
+      {
+        "key": "ctoup_requests_to",
+        "on": "card",
+        "kind": "date",
+        "label": {
+          "en": "To",
+          "fr": "Au"
+        }
+      },
+      {
+        "key": "ctoup_requests_asked_by",
+        "on": "card",
+        "kind": "people",
+        "label": {
+          "en": "Asked by",
+          "fr": "Demandé par"
+        }
+      },
+      {
+        "key": "ctoup_requests_approver",
+        "on": "card",
+        "kind": "people",
+        "label": {
+          "en": "Approver",
+          "fr": "Approbateur"
+        }
+      },
+      {
+        "key": "ctoup_requests_decision",
+        "on": "card",
+        "kind": "choice",
+        "choices": ["approved", "refused"],
+        "headline": true,
+        "writer": {
+          "people": "ctoup_requests_approver"
+        },
+        "resets_with": [
+          "ctoup_requests_approver",
+          "ctoup_requests_kind",
+          "ctoup_requests_amount",
+          "ctoup_requests_from",
+          "ctoup_requests_to"
+        ],
+        "label": {
+          "en": "Decision",
+          "fr": "Décision"
+        }
+      },
+      {
+        "key": "ctoup_requests_reason",
+        "on": "card",
+        "kind": "text",
+        "writer": {
+          "people": "ctoup_requests_approver"
+        },
+        "resets_with": ["ctoup_requests_approver"],
+        "label": {
+          "en": "Reason",
+          "fr": "Motif"
+        }
+      }
+    ],
+    "types": [
+      {
+        "key": "ctoup_requests_request",
+        "icon": "shield-check",
+        "label": {
+          "en": "Request",
+          "fr": "Demande"
+        },
+        "fields": [
+          "ctoup_requests_kind",
+          "ctoup_requests_amount",
+          "ctoup_requests_from",
+          "ctoup_requests_to",
+          "ctoup_requests_asked_by",
+          "ctoup_requests_approver",
+          "ctoup_requests_decision",
+          "ctoup_requests_reason"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "ctoup_requests_decided",
+        "types": ["ctoup_requests_request"],
+        "before": {
+          "move_to": "DONE"
+        },
+        "require": [
+          {
+            "field": "ctoup_requests_decision",
+            "set": true
+          }
+        ],
+        "message": {
+          "en": "Nobody has decided yet. Ask the approver, or change who approves.",
+          "fr": "Personne n'a encore décidé. Relancez l'approbateur, ou changez-le."
+        }
+      }
+    ]
+  }
+}
