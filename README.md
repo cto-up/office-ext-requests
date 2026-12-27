@@ -14,7 +14,7 @@ An extension of Office: ask for a yes, and see who gave it. A page, a type of ca
 ## Work on it
 
 1. Run `npm install`, then `npm test`.
-   Check: the tests pass, and `apps/ctoup_answers_page/index.html` is written.
+   Check: the tests pass, and `apps/ctoup_requests_page/index.html` is written.
 2. Run `npm run test:browser`.
    Check: it says `passed` for both browsers.
 3. Run `npm run dev`, give the address of a test organization, and select **Allow** in the browser.
