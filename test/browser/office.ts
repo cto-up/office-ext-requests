@@ -3,9 +3,9 @@
  * does, lets only the approver write the decision, and empties it with what it
  * rests on, as the manifest says. What a person answers in Office's own windows is in `says`. */
 import type { Page } from "@playwright/test";
-import type { AppBoard, AppCard } from "office-app-sdk";
+import type { AppBoard, AppCard } from "office-ext-sdk";
 import { readFileSync } from "node:fs";
-import { APP_SANDBOX, appSrcdoc } from "office-app-sdk/frame";
+import { APP_SANDBOX, appSrcdoc } from "office-ext-sdk/frame";
 
 export interface Person {
   id: string;

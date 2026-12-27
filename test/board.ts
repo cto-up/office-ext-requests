@@ -1,4 +1,4 @@
-import type { AppBoard, AppCard } from "office-app-sdk";
+import type { AppBoard, AppCard } from "office-ext-sdk";
 import { APPROVER, ASKED_BY, KIND, TYPE } from "../page/src/requests";
 
 const uuid = (n: number) =>

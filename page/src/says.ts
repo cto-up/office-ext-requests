@@ -1,4 +1,4 @@
-import type { AppBoard } from "office-app-sdk";
+import type { AppBoard } from "office-ext-sdk";
 import type { Words } from "./i18n";
 import type { Request } from "./requests";
 

@@ -1,4 +1,4 @@
-import type { AppBoard, AppCard, AppCardChange } from "office-app-sdk";
+import type { AppBoard, AppCard, AppCardChange } from "office-ext-sdk";
 
 type AppFieldValue = AppCard["fields"][string];
 

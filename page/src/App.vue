@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { OfficeApp } from "office-app-sdk";
-import type { ListItem, OfficeToast } from "office-app-sdk/parts";
+import type { OfficeApp } from "office-ext-sdk";
+import type { ListItem, OfficeToast } from "office-ext-sdk/parts";
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 import { wordsFor } from "./i18n";
 import { NEW, pathOf, placeOf, type Place } from "./place";

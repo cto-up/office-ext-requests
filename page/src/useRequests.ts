@@ -4,7 +4,7 @@ import type {
   AppCard,
   AppCardChange,
   OfficeApp,
-} from "office-app-sdk";
+} from "office-ext-sdk";
 import type { Words } from "./i18n";
 import { listsOf } from "./requests";
 

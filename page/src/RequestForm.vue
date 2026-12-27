@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AppBoard } from "office-app-sdk";
+import type { AppBoard } from "office-ext-sdk";
 import {
   computed,
   nextTick,

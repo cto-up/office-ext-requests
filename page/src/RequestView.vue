@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AppBoard, OfficeApp } from "office-app-sdk";
+import type { AppBoard, OfficeApp } from "office-ext-sdk";
 import { computed, nextTick, ref, useTemplateRef } from "vue";
 import type { Words } from "./i18n";
 import RequestForm from "./RequestForm.vue";

@@ -7,7 +7,7 @@ An extension of Office: ask for a yes, and see who gave it. A page, a type of ca
 | `extension.json` | What the extension is: its page, the type *Request*, its fields, who may write *Decision*, what empties it, and the rule before *Done* |
 | `page/src/requests.ts` | What a request is, its lists, its form, and what a decision or a change sends. Plain functions |
 | `page/src/useRequests.ts` | The requests, live, and how one is changed and given back |
-| `page/src/*.vue` | The page, in Vue, on [`office-app-sdk`](https://www.npmjs.com/package/office-app-sdk) |
+| `page/src/*.vue` | The page, in Vue, on [`office-ext-sdk`](https://www.npmjs.com/package/office-ext-sdk) |
 | `apps/ctoup_requests_page/index.html` | The page as Office takes it, which `npm run build` writes |
 | `test/browser/` | People on one board, in Chromium and WebKit, with a page that stands for Office |
 
@@ -22,7 +22,7 @@ To use it, read [docs/use-it.md](docs/use-it.md).
 3. Run `npm run dev`, give the address of a test organization, and select **Allow** in the browser.
    Check: **Requests** is in the menu. Ctrl+C removes it.
 
-> Note: it needs `office-ext` and `office-app-sdk` 0.1.3 or later, for the people of a team and a field written by the person it is asked of.
+> Note: it needs `office-ext` and `office-ext-sdk` 0.2.0 or later, for the people of a team and a field written by the person it is asked of.
 
 > Note: Office refuses a decision by anybody but the approver, by whoever made the card, and by an AI agent. The page only hides the buttons.
 
