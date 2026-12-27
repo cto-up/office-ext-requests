@@ -2,7 +2,7 @@
   "$schema": "./node_modules/office-ext/schema/extension.json",
   "id": "com.ctoup.requests",
   "prefix": "ctoup_requests",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Requests",
     "fr": "Demandes"
@@ -11,6 +11,7 @@
     "en": "Ask for a yes, and see who gave it.",
     "fr": "Demandez un accord, et voyez qui l'a donné."
   },
+  "author": "CTO UP",
   "icon": "shield-check",
   "gets": [
     {
@@ -26,6 +27,17 @@
       "fr": "Les demandes restent sur le tableau, avec qui a décidé, une fois Demandes retiré"
     }
   ],
+  "category": "decide",
+  "pictures": [
+    {
+      "file": "pictures/requests.png",
+      "alt": {
+        "en": "The requests that wait for you, with Approve and Refuse",
+        "fr": "Les demandes qui vous attendent, avec Approuver et Refuser"
+      }
+    }
+  ],
+  "source": "https://github.com/cto-up/office-ext-requests",
   "apps": [
     {
       "key": "ctoup_requests_page",
