@@ -223,6 +223,55 @@ test("alone in the team, or only reading: a sentence, and no control that would 
     await expect(button(ben!, name)).toHaveCount(0);
 });
 
+for (const width of [1280, 390])
+  test(`a card asks for a yes, by the keyboard, ${width}`, async ({
+    page,
+    browserName,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const laptop = { id: "c1", title: "New laptop" };
+    const { ana } = await openOffice(page, board([]), [
+      { id: "ana", path: "yours/new", card: laptop },
+    ]);
+    const what = ana!.getByRole("textbox", { name: "What to buy" });
+    await expect(what).toHaveValue("New laptop");
+    // Safari gives a page no cursor before the person's first key or click in it.
+    if (browserName !== "webkit")
+      await expect(ana!.getByRole("radio", { name: "Purchase" })).toBeFocused();
+    // Nothing of the page is between it and the card for Back.
+    expect(await page.evaluate(() => window.office.paths.ana)).toBeUndefined();
+
+    // The button of another card, while the page is open.
+    await page.evaluate(() =>
+      window.office.goTo("ana", "yours/new", { id: "c2", title: "New chair" }),
+    );
+    await expect(what).toHaveValue("New chair");
+    await expect(ana!.getByRole("radio", { name: "Purchase" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("400");
+    await ana!
+      .getByRole("combobox", { name: "Who approves" })
+      .selectOption("Ben Okafor");
+    await button(ana!, "Continue").focus();
+    await page.keyboard.press("Enter");
+    await expect(list(ana!, "Yours")).toContainText("New chair");
+
+    // The next one is not about that card.
+    await button(ana!, "New request").click();
+    await expect(what).toHaveValue("");
+  });
+
+test("who may only read the board is told so, from a card too", async ({
+  page,
+}) => {
+  const { ana } = await openOffice(page, board([], { canChange: false }), [
+    { id: "ana", path: "yours/new", card: { id: "c1", title: "New laptop" } },
+  ]);
+  await expect(ana!.getByText("not make one").first()).toBeVisible();
+  await expect(ana!.getByText("New laptop")).toHaveCount(0);
+});
+
 test("who decides on nothing lands on their own; the keyboard alone goes through", async ({
   page,
 }) => {
@@ -288,7 +337,7 @@ for (const [width, dark] of [
       const found = await new AxeBuilder({ page: page as never }).analyze();
       expect(
         found.violations.filter((v) =>
-          v.nodes.some((n) => n.target.length > 1),
+          v.nodes.some((n) => n.target.length > 2),
         ),
       ).toEqual([]);
       expect(

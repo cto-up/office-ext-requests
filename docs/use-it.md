@@ -17,6 +17,9 @@ the team sees who decided and why.
 3. Select **Continue**, read the card, then create it.
    Check: your request is under **Yours**, as **Waiting**. The approver is told.
 
+> Note: from a card, select **Ask for a yes**: the request has its title. In a conversation, type `/request`. None of
+> the messages are in it.
+
 ## Decide
 
 1. Open **Requests**. Under **Waiting for you**, select a request.

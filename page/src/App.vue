@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OfficeApp } from "office-ext-sdk";
+import type { AppOpenedFrom, OfficeApp } from "office-ext-sdk";
 import type { ListItem, OfficeToast } from "office-ext-sdk/parts";
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 import { wordsFor } from "./i18n";
@@ -25,8 +25,14 @@ const { board, cards, lists, failed, load, stop, change } = useRequests(
 );
 
 const place = ref<Place>(placeOf(page?.path ?? ""));
-const stopPlace = props.app.onNavigate((path) => (place.value = placeOf(path)));
+/** The card whose button opened the page: the new request has its title. */
+const from = ref<AppOpenedFrom["card"]>(props.app.context.card);
+const stopPlace = props.app.onNavigate((path, { card }) => {
+  from.value = card;
+  place.value = placeOf(path);
+});
 function go(to: Partial<Place>) {
+  from.value = undefined;
   place.value = { ...place.value, ...to };
   props.app.navigate(pathOf(place.value));
 }
@@ -154,6 +160,8 @@ async function make(draft: Draft) {
       </div>
       <RequestForm
         v-if="making"
+        :key="from?.id"
+        :title="from?.title"
         :me="me.userId"
         :people="board.people"
         :why="why"
@@ -171,7 +179,9 @@ async function make(draft: Draft) {
         :says="says"
         :w="w"
       />
-      <p v-else-if="place.id" role="status">{{ w.gone }}</p>
+      <p v-else-if="place.id" role="status">
+        {{ place.id === NEW ? w.readOnly : w.gone }}
+      </p>
     </office-split>
     <office-toast ref="toast" />
   </main>

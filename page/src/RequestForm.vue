@@ -23,13 +23,15 @@ const props = defineProps<{
   people: AppBoard["people"];
   /** The one that is changed; none for a new one. */
   of?: Request;
+  /** What a new one is called at first. */
+  title?: string;
   /** Why it was not saved. */
   why: string;
   w: Words;
 }>();
 const emit = defineEmits<{ send: [draft: Draft]; cancel: [] }>();
 
-const draft = reactive(draftOf(props.of));
+const draft = reactive(draftOf(props.of, props.title));
 /** Whoever asked never approves: Office refuses it too. */
 const askers = props.of?.askers ?? [props.me];
 const choices = computed(() =>

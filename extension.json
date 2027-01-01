@@ -2,7 +2,7 @@
   "$schema": "./node_modules/office-ext/schema/extension.json",
   "id": "com.ctoup.requests",
   "prefix": "ctoup_requests",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": {
     "en": "Requests",
     "fr": "Demandes"
@@ -189,6 +189,44 @@
         "message": {
           "en": "Nobody has decided yet. Ask the approver, or change who approves.",
           "fr": "Personne n'a encore décidé. Relancez l'approbateur, ou changez-le."
+        }
+      }
+    ],
+    "commands": [
+      {
+        "key": "ctoup_requests_ask",
+        "on": "card",
+        "effect": "read",
+        "for": ["people"],
+        "label": {
+          "en": "Ask for a yes",
+          "fr": "Demander un accord"
+        },
+        "description": {
+          "en": "Opens a new request with the title of this card.",
+          "fr": "Ouvre une nouvelle demande avec le titre de cette carte."
+        },
+        "opens": {
+          "page": "requests",
+          "path": "yours/new"
+        }
+      },
+      {
+        "key": "ctoup_requests_request",
+        "on": "chat",
+        "effect": "read",
+        "for": ["people"],
+        "label": {
+          "en": "Ask for a yes",
+          "fr": "Demander un accord"
+        },
+        "description": {
+          "en": "Opens a new request. None of the messages are in it.",
+          "fr": "Ouvre une nouvelle demande. Aucun message ne s'y trouve."
+        },
+        "opens": {
+          "page": "requests",
+          "path": "yours/new"
         }
       }
     ]

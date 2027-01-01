@@ -11,6 +11,8 @@ export interface Person {
   id: string;
   locale?: string;
   path?: string;
+  /** The card whose button opened the page. */
+  card?: { id: string; title: string };
 }
 type Answer = { code: string; message: string } | "yes";
 declare global {
@@ -21,7 +23,7 @@ declare global {
       paths: Record<string, string>;
       /** What the next call of each kind meets; yes when nothing is said. */
       says: Partial<Record<"cards.create" | "changeCards", Answer>>;
-      goTo: (who: string, path: string) => void;
+      goTo: (who: string, path: string, card?: Person["card"]) => void;
       change: (id: string, set: Partial<AppCard>) => void;
     };
   }
@@ -100,7 +102,8 @@ export async function openOffice(
         calls: [],
         paths: {},
         says: {},
-        goTo: (who, path) => tell(who, { event: "navigate", data: { path } }),
+        goTo: (who, path, card) =>
+          tell(who, { event: "navigate", data: { path, card } }),
         change(id, set) {
           const was = cards.get(id)!;
           const c = { ...was, ...set, version: was.version + 1 };
@@ -173,6 +176,7 @@ export async function openOffice(
               surface: "full_page",
               full: false,
               page: { path: p.path ?? "" },
+              card: p.card,
               theme,
             };
           }
@@ -233,6 +237,9 @@ export async function openOffice(
     },
   );
   return Object.fromEntries(
-    people.map((p) => [p.id, page.frameLocator(`#${p.id}`)]),
+    people.map((p) => [
+      p.id,
+      page.frameLocator(`#${p.id}`).frameLocator("iframe"),
+    ]),
   );
 }

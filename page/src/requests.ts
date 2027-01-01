@@ -105,9 +105,9 @@ export type Wrong = Partial<
   Record<keyof Draft, "empty" | "long" | "number" | "day" | "order" | "nobody">
 >;
 
-export const draftOf = (r?: Request): Draft => ({
+export const draftOf = (r?: Request, title = ""): Draft => ({
   kind: r?.kind ?? "purchase",
-  title: r?.card.title ?? "",
+  title: r?.card.title ?? title,
   amount: r?.amount?.toString() ?? "",
   from: r?.from ?? "",
   to: r?.to ?? "",
